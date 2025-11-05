@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 import { StyleSheet, Text, View, TextInput } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
-export default function App() {
-  const [age, setAge] = useState('');
-  const [lowerLimit, setLowerLimit] = useState(0);
-  const [upperLimit, setUpperLimit] = useState(0);
+export default function App(): JSX.Element {
+  const [age, setAge] = useState<string>('');
+  const [lowerLimit, setLowerLimit] = useState<number | string>(0);
+  const [upperLimit, setUpperLimit] = useState<number | string>(0);
 
-  const calculateHeartRateLimits = (value) => {
+  const calculateHeartRateLimits = (value: string): void => {
     setAge(value);
     
     // Check if the input is a valid number
-    const ageNumber = parseFloat(value);
+    const ageNumber: number = parseFloat(value);
     
     if (isNaN(ageNumber) || value.trim() === '' || /^[.,]+$/.test(value)) {
       // If non-numeric or only commas/dots, set limits to zero
@@ -19,8 +19,8 @@ export default function App() {
       setUpperLimit(0);
     } else {
       // Calculate heart rate limits
-      const lower = (220 - ageNumber) * 0.65;
-      const upper = (220 - ageNumber) * 0.85;
+      const lower: number = (220 - ageNumber) * 0.65;
+      const upper: number = (220 - ageNumber) * 0.85;
       setLowerLimit(lower.toFixed(2));
       setUpperLimit(upper.toFixed(2));
     }
